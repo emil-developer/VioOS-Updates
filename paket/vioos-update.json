@@ -1,7 +1,7 @@
 {
  "version": "2.0.1",
- "text": "Mail und Kalender sind jetzt auf Deutsch und öffnen in einem großen Fenster.",
+ "text": "Leisere Lüfter: Der iMac regelt sie jetzt wieder selbst. Das VioOS-Logo ist beim Start sofort da. VioOS hat einen eigenen Startton. Mail und Kalender sind auf Deutsch und öffnen in einem großen Fenster. Neu in den Einstellungen: Temperatur und Lüfter, leiser Betrieb und ein sicheres Bild für den Notfall.",
  "datei": "vioos-2.0.1.tar.zst",
- "sha256": "8ce79da0cd0ecb80f7955c0f4e9702370f83506d42a297226851844f057bcfa2",
- "groesse": 6433347
+ "sha256": "087e32adf1218cc404db78f7e955c26a05ce90db15dbed4c2adda4f1dcf7d1fd",
+ "groesse": 6719834
 }

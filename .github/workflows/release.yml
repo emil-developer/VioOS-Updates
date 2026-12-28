@@ -14,5 +14,7 @@ jobs:
           if [ "$(cat stand.txt)" = fertig ]; then
             gh release edit "v$v" --prerelease=false --latest
           else
-            gh release create "v$v" "paket/$d" paket/vioos-update.json paket/vioos-update.json.sig --prerelease --title "VioOS $v" --notes "$t"
+            gh release view "v$v" >/dev/null 2>&1 || gh release create "v$v" --prerelease --title "VioOS $v" --notes "$t"
+            gh release edit "v$v" --title "VioOS $v" --notes "$t"
+            gh release upload "v$v" "paket/$d" paket/vioos-update.json paket/vioos-update.json.sig --clobber
           fi
