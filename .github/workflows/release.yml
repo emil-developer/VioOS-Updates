@@ -1,0 +1,18 @@
+# stand.txt: "test" legt eine Vorabversion an, "fertig" gibt sie für alle frei
+name: Release
+on: { push: { branches: [main], paths: [paket/**, stand.txt] } }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          v=$(jq -r .version paket/vioos-update.json); t=$(jq -r .text paket/vioos-update.json); d=$(jq -r .datei paket/vioos-update.json)
+          echo "$(jq -r .sha256 paket/vioos-update.json)  paket/$d" | sha256sum -c
+          if [ "$(cat stand.txt)" = fertig ]; then
+            gh release edit "v$v" --prerelease=false --latest
+          else
+            gh release create "v$v" "paket/$d" paket/vioos-update.json paket/vioos-update.json.sig --prerelease --title "VioOS $v" --notes "$t"
+          fi
