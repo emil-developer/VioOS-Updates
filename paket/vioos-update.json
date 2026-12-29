@@ -1,7 +1,7 @@
 {
  "version": "2.0.4",
- "text": "VioOS 2.0.4: Besondere Buchstaben, zum Beispiel in Discord-Kanälen, und viele weitere Sprachen werden jetzt richtig angezeigt. Das Anmelden mit dem VioOS-Konto versucht es von selbst noch einmal, wenn der Server nicht antwortet. Die DevBuddy-App ist komplett neu.",
+ "text": "VioOS 2.0.4: Besondere Buchstaben, zum Beispiel in Discord-Kanälen, und viele weitere Sprachen werden jetzt richtig angezeigt. Das Anmelden mit dem VioOS-Konto versucht es von selbst noch einmal, wenn der Server nicht antwortet. Die DevBuddy-App ist komplett neu. Der Befehl cat schließt das Terminal nicht mehr.",
  "datei": "vioos-2.0.4.tar.zst",
- "sha256": "28f46b68d0130b61efaed83bef7c0d1ce36f7c98efc64fb98b43eb005a2063e3",
- "groesse": 21194628
+ "sha256": "a2b2ea39411d49da3f9dd0a294654038c481067811f1ffec96288eddde073222",
+ "groesse": 21195701
 }
