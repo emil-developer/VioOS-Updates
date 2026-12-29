@@ -1,7 +1,7 @@
 {
- "version": "2.0.3",
- "text": "VioOS 2.0.3: Der neue VioBrowser ersetzt Chromium. Programme aus dem App-Laden öffnen jetzt auch über die Suche im Startmenü, zum Beispiel Discord. Schwarzer Strich und schwarze Vierecke sind weg. Zugriff auf alle Ordner, große .exe-Dateien, Spracheingabe mit cmd + H, Apps aus deinem VioOS-Konto und doppelte Programme aufräumen.",
- "datei": "vioos-2.0.3.tar.zst",
- "sha256": "cd75a977f4019d3905797e72353a5d76db5324d3678ed43d3a66414add5f1193",
- "groesse": 6893335
+ "version": "2.0.4",
+ "text": "VioOS 2.0.4: Besondere Buchstaben, zum Beispiel in Discord-Kanälen, und viele weitere Sprachen werden jetzt richtig angezeigt. Das Anmelden mit dem VioOS-Konto versucht es von selbst noch einmal, wenn der Server nicht antwortet. Die DevBuddy-App ist komplett neu.",
+ "datei": "vioos-2.0.4.tar.zst",
+ "sha256": "28f46b68d0130b61efaed83bef7c0d1ce36f7c98efc64fb98b43eb005a2063e3",
+ "groesse": 21194628
 }
