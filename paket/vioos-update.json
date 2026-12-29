@@ -1,7 +1,7 @@
 {
- "version": "2.0.2",
- "text": "Neu ist der Hardwaremonitor: Er zeigt Temperaturen, Lüfter, Prozessor, Arbeitsspeicher und Festplatte. Dort stellst du auch die Lüfter ein, mit den Profilen Leise, Normal und Kühl oder mit einer eigenen Kurve. Ohne Auswahl regelt der iMac weiter selbst. Bei Hitze kühlt VioOS immer mit voller Kraft.",
- "datei": "vioos-2.0.2.tar.zst",
- "sha256": "a5b2383f22b409af850443858beab524b6cc15b7e567bc404269eb147a4543d7",
- "groesse": 6729294
+ "version": "2.0.3",
+ "text": "VioOS 2.0.3: Der neue VioBrowser ersetzt Chromium. Programme aus dem App-Laden öffnen jetzt auch über die Suche im Startmenü, zum Beispiel Discord. Schwarzer Strich und schwarze Vierecke sind weg. Zugriff auf alle Ordner, große .exe-Dateien, Spracheingabe mit cmd + H, Apps aus deinem VioOS-Konto und doppelte Programme aufräumen.",
+ "datei": "vioos-2.0.3.tar.zst",
+ "sha256": "cd75a977f4019d3905797e72353a5d76db5324d3678ed43d3a66414add5f1193",
+ "groesse": 6893335
 }
