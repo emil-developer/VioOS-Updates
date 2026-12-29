@@ -1,0 +1,29 @@
+# Setzt die .iso zusammen und legt sie mit README und dem Quellcode der freien Programme zur Version
+name: iso
+on: { push: { branches: [iso], paths: [stand.txt] } }
+permissions: { contents: write }
+env: { GH_TOKEN: "${{ github.token }}", V: "2.0.4" }
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat iso.* > VioOS-$V.iso; rm iso.*
+          echo "b2fbb9b6650ec56913e6c61555aad028ed033ec7b023972e306aeffa4691c9dc  VioOS-$V.iso" | sha256sum -c
+          sha256sum VioOS-$V.iso > VioOS-$V.iso.sha256
+          gh release upload v$V VioOS-$V.iso VioOS-$V.iso.sha256 README.md --clobber
+  quellen:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { teil: [1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "dateien.txt\nVioOS-Quellen.txt", sparse-checkout-cone-mode: false }
+      - run: |
+          t=${{ matrix.teil }}; mkdir q; cd q
+          grep "^$t " ../dateien.txt | while read -r _ s p; do echo "$s  $(basename "$p")"; done > ../summen
+          grep "^$t " ../dateien.txt | cut -d' ' -f3 | sort -u | sed 's|^|http://archive.ubuntu.com/ubuntu/|' | xargs -P 6 -n 20 wget -q -nc --tries=5 || true
+          sha256sum -c --quiet ../summen
+          cp ../VioOS-Quellen.txt .; cd ..; tar --remove-files -cf VioOS-$V-Quellen-$t.tar -C q .
+          [ $t = 1 ] && cp VioOS-Quellen.txt VioOS-$V-Quellen.txt && gh release upload v$V VioOS-$V-Quellen.txt --clobber
+          gh release upload v$V VioOS-$V-Quellen-$t.tar --clobber
